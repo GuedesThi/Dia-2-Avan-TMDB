@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #161920;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  width: 100%; /* vw iria criar uma barra de navegação inferior quando a lateral tomasse um pedaço da tela*/
+  gap: 1rem;
+  padding: 2rem 1rem;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+form > h1 {
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+/* input + button */
+.search-div {
+  position: relative; /* elementos filhos usam ele de referência */
+  display: flex;
+  align-items: center;
+}
+
+/* button */
+form button[type="submit"] {
+  position: absolute; /* usa como referência .search-div */
+  right: 8px;
+  top: 50%;
+  transform: translateY(
+    -50%
+  ); /* puxa o botão para cima pela metade de sua altura, centralizando-o perfeitamente */
+
+  background-color: #547c9e;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* button */
+form button[type="submit"]:hover {
+  background-color: #6a96bb;
+}
+
+#movie-title-in-input {
+  background: transparent;
+  border: 1px solid #547c9e;
+  padding: 0.8rem 3.5rem 0.8rem 2rem;
+  border-radius: 40px;
+  color: white;
+  width: 20rem;
+}
+
+#movie-title-in-input::placeholder {
+  color: white;
+}
+
+#movies-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  width: 90%;
+  max-width: 1200px;
+  margin-top: 2rem;
+}
+
+.movie-card {
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 4px;
+  border: 2px solid rgb(113, 113, 136);
+}
+
+.movie-card p {
+  margin-top: 0.5rem;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: white;
+}
+
+@media (max-width: 850px) {
+  body {
+    padding: 2rem 1.2rem;
+  }
+
+  form {
+    flex-wrap: wrap; /* faz o input quebrar linha quando o h1 fizer ele passar para fora da tela */
+    justify-content: center; /* ao quebrar a linha joga todo mundo pro meio */
+    gap: 1rem;
+  }
+
+  form > h1 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  #movies-container {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .movie-card {
+    padding: 0;
+    width: 7rem;
+  }
+
+  .movie-card p {
+    font-weight: 400;
+    font-size: 0.7rem;
+  }
+}
